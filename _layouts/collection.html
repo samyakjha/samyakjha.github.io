@@ -1,0 +1,7 @@
+---
+layout: default
+---
+<h1>{{ page.title | escape }}</h1>
+<p>{{ page.description | escape }}</p>
+{% include note-list.html topic=page.collection_id %}
+{{ content }}

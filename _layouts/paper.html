@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article>
+  <header class="note-header">
+    <p><a href="{{ '/papers/' | relative_url }}">Papers</a></p>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.authors %}<p>{{ page.authors | escape }}</p>{% endif %}
+    {% if page.venue or page.date %}<p class="meta">{% if page.venue %}{{ page.venue | escape }}{% endif %}{% if page.venue and page.date %} · {% endif %}{% if page.date %}{{ page.date | date: '%Y' }}{% endif %}</p>{% endif %}
+    {% if page.paper_url or page.pdf_url or page.code_url %}
+    <p>
+      {% if page.paper_url %}<a href="{{ page.paper_url }}">Paper</a>{% endif %}
+      {% if page.pdf_url %}{% if page.paper_url %} · {% endif %}<a href="{{ page.pdf_url }}">PDF</a>{% endif %}
+      {% if page.code_url %}{% if page.paper_url or page.pdf_url %} · {% endif %}<a href="{{ page.code_url }}">Code</a>{% endif %}
+    </p>
+    {% endif %}
+  </header>
+  <div class="article-body">{{ content }}</div>
+  <nav class="post-navigation" aria-label="More papers">
+    <p><a href="{{ '/papers/' | relative_url }}">All papers</a></p>
+  </nav>
+</article>

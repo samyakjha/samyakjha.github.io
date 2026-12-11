@@ -1,0 +1,76 @@
+title: The Bad Plus
+description: notes and (really bad) takes
+author: Samyak Jha
+lang: en
+timezone: America/Chicago
+
+# This repository is a GitHub user site, served at the domain root.
+url: "https://samyakjha.github.io"
+baseurl: ""
+
+collections:
+  qit:
+    output: true
+    permalink: /qit/:name/
+  sos:
+    output: true
+    permalink: /sos/:name/
+  privacy:
+    output: true
+    permalink: /privacy/:name/
+  papers:
+    output: true
+    permalink: /papers/:name/
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: Kramdown
+  math_engine: mathjax
+  syntax_highlighter: rouge
+  auto_ids: true
+
+defaults:
+  - scope:
+      path: ""
+      type: qit
+    values:
+      layout: note
+      math: true
+  - scope:
+      path: ""
+      type: sos
+    values:
+      layout: note
+      math: true
+  - scope:
+      path: ""
+      type: privacy
+    values:
+      layout: note
+      math: true
+  - scope:
+      path: ""
+      type: papers
+    values:
+      layout: paper
+      math: true
+
+# No custom Jekyll plugins are required.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - WRITING_GUIDE.md
+  - LICENSE
+  - THIRD_PARTY.md
+  - tools
+  - templates
+  - articles
+  - scripts
+  - vendor
+  - node_modules
+  - .bundle
+  - .jekyll-cache
+  - .jekyll-metadata
+  - .preview
+

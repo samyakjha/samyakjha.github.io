@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article>
+  {% assign topic = site.data.topics | where: 'id', page.collection | first %}
+  <header class="note-header">
+    {% if topic %}<p><a href="{{ topic.url | relative_url }}">{{ topic.title | escape }}</a></p>{% endif %}
+    <h1>{{ page.title | escape }}</h1>
+    <p class="meta">{{ page.author | default: site.author | escape }} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>{% if page.published == false %} · Draft{% elsif page.example %} · Example note{% endif %}</p>
+    {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+    {% if page.prerequisites %}<p class="prerequisites"><strong>Prerequisites:</strong> {% if page.prerequisites.first %}{{ page.prerequisites | join: ', ' | escape }}{% else %}{{ page.prerequisites | escape }}{% endif %}.</p>{% endif %}
+  </header>
+  <div class="article-body">
+    {{ content }}
+    {% if page.takeaway %}<p><strong>Takeaway:</strong> {{ page.takeaway | escape }}</p>{% endif %}
+    {% if page.updated %}<p class="meta">Updated {{ page.updated | date: '%B %-d, %Y' }}{% if page.update_note %}: {{ page.update_note | escape }}{% endif %}.</p>{% endif %}
+  </div>
+  <nav class="post-navigation" aria-label="More notes">
+    {% if topic %}<p><a href="{{ topic.url | relative_url }}">All {{ topic.title | escape }}</a></p>{% endif %}
+    <p><a href="{{ '/' | relative_url }}">All topics</a></p>
+  </nav>
+</article>

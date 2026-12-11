@@ -1,0 +1,15 @@
+{% assign notes = site[include.topic] | sort: 'date' | reverse %}
+{% unless site.unpublished %}{% assign notes = notes | where_exp: 'note', 'note.published != false' %}{% endunless %}
+{% assign note_limit = include.limit | default: notes.size %}
+{% if notes.size > 0 %}
+<ul class="post-list">
+  {% for note in notes limit:note_limit %}
+  <li>
+    <a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a>
+    <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: '%B %-d, %Y' }}{% if note.published == false %} · Draft{% elsif note.example %} · Example note{% endif %}</time>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No notes yet.</p>
+{% endif %}

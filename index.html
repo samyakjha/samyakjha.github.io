@@ -1,7 +1,65 @@
-<!DOCTYPE html>
-<html>
-<body>
-<h1>Hello World</h1>
-<p>I'm hosted with GitHub Pages.</p>
-</body>
-</html>
+---
+layout: default
+title: Home
+---
+
+
+<details class="topic">
+  <summary>Notes</summary>
+
+  <ul class="section-links">
+    {% for topic in site.data.topics %}
+      <li>
+        <a href="{{ topic.url | relative_url }}">
+          {{ topic.title | escape }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</details>
+
+<details class="topic">
+  <summary>Blog</summary>
+
+  {% if site.posts.size > 0 %}
+    <ul class="post-list">
+      {% for post in site.posts limit:5 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">
+            {{ post.title | escape }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <p>
+      <a href="{{ '/blog/' | relative_url }}">View all</a>
+    </p>
+  {% else %}
+    <p>No blog posts yet.</p>
+  {% endif %}
+</details>
+
+<details class="topic">
+  <summary>Papers</summary>
+
+  {% assign papers = site.papers | sort: 'date' | reverse %}
+
+  {% if papers.size > 0 %}
+    <ul class="post-list">
+      {% for paper in papers limit:5 %}
+        <li>
+          <a href="{{ paper.url | relative_url }}">
+            {{ paper.title | escape }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <p>
+      <a href="{{ '/papers/' | relative_url }}">View all</a>
+    </p>
+  {% else %}
+    <p>No papers listed yet.</p>
+  {% endif %}
+</details>

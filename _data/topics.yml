@@ -1,0 +1,12 @@
+- id: qit
+  title: QIT notes
+  url: /qit/
+  description: Quantum information, functional analysis, and nonlocal games.
+- id: sos
+  title: Sum of squares notes
+  url: /sos/
+  description: Semidefinite programming, polynomial optimization, and proof systems.
+- id: privacy
+  title: Differential privacy
+  url: /privacy/
+  description: Privacy guarantees, learning, and robustness.

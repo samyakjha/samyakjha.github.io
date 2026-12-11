@@ -2,7 +2,8 @@
 
 source "https://rubygems.org"
 
-gem "jekyll"
-gem "github-pages", "232", group: :jekyll_plugins
-
-# gem "rails"
+gem "jekyll", "~> 4.4"
+gem "webrick"
+# Ruby 4 no longer ships these as default gems, while Jekyll/Liquid use them.
+gem "logger"
+gem "bigdecimal"
