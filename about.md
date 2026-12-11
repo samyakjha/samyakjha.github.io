@@ -8,6 +8,6 @@ math: false
 
 # About
 
-I'm Samyak Jha - a graduate student in the Department of Computer Sciences at the University of Wisconsin - Madison. ç
+I'm Samyak Jha - a graduate student in the Department of Computer Sciences at the University of Wisconsin - Madison. 
 
 
